@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHANES ADI UTAMA - Portofolio Profesional</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel (Kerajaan/Klasik) & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config untuk Dark Mode & Warna -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', 
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9', // Biru Langit (Sky Blue)
+                        cloud: '#e0f2fe', // Biru awan terang (Sky 50)
+                        darkbg: '#0f172a', // Slate 900
+                        darkcard: '#1e293b', // Slate 800
+                        royalGold: '#d4af37',
+                        royalDark: '#0b0f19',
+                        royalCard: '#131b2e',
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Panggilan CSS Eksternal (Opsional, jika ada) -->
+    <link rel="stylesheet" href="asset/style.css">
+
+    <!-- ==================== CSS UTAMA ==================== -->
+    <style>
+        body {
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+        body.fade-in {
+            opacity: 1;
+        }
+        body.fade-out {
+            opacity: 0;
+        }
+
+        /* Layar Intro Kerajaan (Splash Screen) */
+        #royal-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background-color: #0b0f19;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+        #royal-intro.hidden-intro {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Animasi Putar Mahkota Intro */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: slowSpin 20s linear infinite;
+        }
+
+        /* ==================== ANIMASI ORBIT ==================== */
+        @keyframes orbitRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes orbitRotateReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .orbit-ring-1 {
+            animation: orbitRotate 12s linear infinite;
+        }
+        .orbit-ring-2 {
+            animation: orbitRotateReverse 16s linear infinite;
+        }
+        .shape-trail {
+            filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.6));
+        }
+
+        /* ==================== ANIMASI BALON (BLOB) ==================== */
+        @keyframes balloonMorph {
+            0% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+            50% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 60% 40%;
+                transform: translateY(-5px); /* Sedikit mengambang */
+            }
+            100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+        }
+        .balloon-morph {
+            animation: balloonMorph 6s ease-in-out infinite;
+            border: 5px solid #0ea5e9; /* Garis pinggir warna biru */
+            box-shadow: 0 0 25px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Balon Kursor */
+        #cursor-balloon {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(14, 165, 233, 0.12);
+            border: 2px solid rgba(14, 165, 233, 0.5);
+            backdrop-filter: blur(2px);
+            transform: translate(-50%, -50%);
+            transition: width 0.15s, height 0.15s, background-color 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+        }
+        #cursor-balloon::after {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: #0ea5e9;
+            border-radius: 50%;
+        }
+        .cursor-trail-item {
+            position: absolute;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-white via-cloud to-sky-100 text-slate-800 dark:bg-none dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 font-sans antialiased overflow-x-hidden min-h-screen">
+
+    <!-- ==================== HALAMAN PEMBUKA / INTRO KERAJAAN ==================== -->
+    <div id="royal-intro">
+        <!-- Ornamen Background Kerajaan -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none"></div>
+        <div class="absolute w-[500px] h-[500px] bg-royalGold/10 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+
+        <div class="relative z-10 max-w-xl mx-auto px-6 text-center">
+            <!-- Mahkota -->
+            <div class="relative w-28 h-28 mx-auto mb-8 flex items-center justify-center">
+                <div class="absolute inset-0 border-2 border-royalGold/40 rounded-full animate-spin-slow"></div>
+                <div class="absolute inset-2 border border-dashed border-royalGold/60 rounded-full animate-spin" style="animation-direction: reverse; animation-duration: 15s;"></div>
+                <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-amber-700 rounded-full flex items-center justify-center shadow-xl shadow-royalGold/20 border border-royalGold">
+                    <i class="fa-solid fa-crown text-3xl text-royalDark"></i>
+                </div>
+            </div>
+
+            <span class="text-royalGold text-xs md:text-sm font-semibold tracking-[0.3em] uppercase block mb-3 font-cinzel">
+                ~ Gerbang Istana Teknologi ~
+            </span>
+            <h1 class="font-cinzel text-3xl md:text-5xl font-extrabold tracking-wide mb-4 gold-glow text-royalGold">
+                CHANES ADI UTAMA
+            </h1>
+            <p class="text-slate-400 text-sm md:text-base font-light mb-10 tracking-wide font-sans">
+                Menyiapkan singgasana digital dan arsip kerajaan...
+            </p>
+
+            <!-- Loading Bar -->
+            <div class="w-full bg-royalCard border border-royalGold/30 rounded-full h-4 p-0.5 mb-4 shadow-inner relative overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-amber-600 via-royalGold to-yellow-200 h-full rounded-full transition-all duration-100 shadow-lg shadow-royalGold/50" style="width: 0%;"></div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs tracking-widest text-royalGold font-cinzel px-1">
+                <span>MEMUAT GERBANG</span>
+                <span id="progress-text" class="text-base font-bold">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elemen Balon Utama Kursor -->
+    <div id="cursor-balloon"></div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Brand Wrapper -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="flex items-center space-x-3 group">
+                        <div class="w-11 h-11 md:w-12 md:h-12 rounded-xl overflow-hidden shadow-md border border-sky-200 dark:border-slate-700 bg-slate-900 flex items-center justify-center transform group-hover:scale-105 transition-transform">
+                            <img src="asset/LOGO WEB/ChatGPT Image Jul 27, 2026, 10_20_55 AM.png" alt="Logo Chanes" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xl font-extrabold tracking-tight uppercase leading-none">
+                                CHANES <span class="text-primary text-sm">ADI UTAMA</span>
+                            </span>
+                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wider mt-0.5">CHARLES</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Navigasi Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="font-medium hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="font-medium hover:text-primary transition-colors">About</a>
+                    <a href="#skills" class="font-medium hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects" class="font-medium hover:text-primary transition-colors">Projects</a>
+                    <a href="galeri.html" class="font-medium hover:text-primary transition-colors">Galeri Foto</a>
+                    <a href="arsip.html" class="font-medium hover:text-primary transition-colors">Arsip File</a>
+                    <a href="#contact" class="font-medium hover:text-primary transition-colors">Contact</a>
+                    
+                    <!-- Tombol Dark Mode -->
+                    <button id="theme-toggle" class="p-2.5 rounded-full bg-white/80 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 transition-all focus:outline-none shadow-sm border border-sky-100 dark:border-slate-700">
+                        <i id="theme-icon" class="fa-solid fa-moon text-primary dark:text-slate-300"></i>
+                    </button>
+                </div>
+
+                <!-- Tombol Mobile -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="theme-toggle-mobile" class="p-2.5 rounded-full bg-white/80 dark:bg-slate-800 focus:outline-none transition-all shadow-sm">
+                        <i id="theme-icon-mobile" class="fa-solid fa-moon text-primary dark:text-slate-300"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-slate-800 dark:text-slate-200 hover:text-primary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-darkcard/95 backdrop-blur-md border-t border-sky-100 dark:border-slate-700 absolute w-full shadow-2xl transition-all">
+            <div class="px-4 py-4 space-y-2 flex flex-col">
+                <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">About</a>
+                <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">Skills</a>
+                <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">Projects</a>
+                <a href="galeri.html" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">Galeri Foto</a>
+                <a href="arsip.html" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">Arsip File Pekerjaan</a>
+                <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row items-center justify-between gap-12 w-full z-10">
+            
+            <div class="text-center md:text-left md:w-1/2">
+                <span class="inline-block py-1.5 px-4 rounded-full bg-white/80 dark:bg-sky-900/50 text-primary text-sm font-bold mb-6 tracking-wide shadow-sm border border-sky-100 dark:border-slate-700 backdrop-blur-sm">
+                    👋 Halo, Selamat Datang!
+                </span>
+                <h1 class="text-5xl lg:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
+                    Menciptakan Solusi <br>
+                    <span class="text-gradient text-primary">Lewat Teknologi.</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 font-medium max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    Siswa Rekayasa Perangkat Lunak (RPL) yang menggabungkan logika pemrograman web, elektronika mikrokontroler, dan keahlian teknis PC.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                    <a href="#projects" class="px-8 py-4 bg-primary hover:bg-sky-500 text-white font-bold rounded-full transition-all transform hover:-translate-y-1 shadow-lg shadow-primary/40 flex items-center justify-center">
+                        Lihat Karya & File <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Foto & Orbit Geometris Ber-ekor -->
+            <div class="md:w-1/2 flex flex-col items-center justify-center pt-10 md:pt-0">
+                <div class="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center">
+                    
+                    <!-- Jalur Orbit 1 (Kotak & Bulat Ber-ekor) -->
+                    <div class="absolute w-80 h-80 md:w-[420px] md:h-[420px] rounded-full pointer-events-none orbit-ring-1 z-20">
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center">
+                            <div class="w-5 h-5 bg-sky-400 rounded-sm shape-trail"></div>
+                            <div class="w-8 h-1.5 bg-gradient-to-r from-sky-400 to-transparent rounded-full opacity-80"></div>
+                        </div>
+                        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 flex items-center">
+                            <div class="w-4 h-4 bg-primary rounded-full shape-trail"></div>
+                            <div class="w-7 h-1 bg-gradient-to-l from-primary to-transparent rounded-full opacity-80"></div>
+                        </div>
+                    </div>
+
+                    <!-- Jalur Orbit 2 (Segitiga Ber-ekor) -->
+                    <div class="absolute w-96 h-96 md:w-[480px] md:h-[480px] rounded-full pointer-events-none orbit-ring-2 z-20">
+                        <div class="absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2 flex items-center">
+                            <div class="text-primary text-xl shape-trail">🔺</div>
+                            <div class="w-10 h-1 bg-gradient-to-l from-sky-300 to-transparent rounded-full opacity-80"></div>
+                        </div>
+                    </div>
+
+                    <!-- Foto Profil (DIPERBAIKI: Menggunakan efek pinggiran balon meliuk warna biru) -->
+                    <div class="balloon-morph w-64 h-64 md:w-80 md:h-80 bg-white dark:bg-slate-800 overflow-hidden relative z-10 flex items-center justify-center transition-all">
+                        <img src="asset/img/profil.png" alt="CHANES ADI UTAMA" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Badge Floating -->
+                    <div class="absolute -top-4 left-4 bg-white/90 dark:bg-darkcard/90 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-sky-100 dark:border-slate-700 animate-bounce flex items-center space-x-2 z-30" style="animation-duration: 3s;">
+                        <i class="fa-solid fa-file-excel text-green-600 text-xl"></i>
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Excel</span>
+                    </div>
+
+                    <div class="absolute top-1/4 -right-4 bg-white/90 dark:bg-darkcard/90 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-sky-100 dark:border-slate-700 animate-pulse flex items-center space-x-2 z-30" style="animation-duration: 2.5s;">
+                        <i class="fa-solid fa-file-word text-blue-600 text-xl"></i>
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Word</span>
+                    </div>
+
+                    <div class="absolute -bottom-2 right-8 bg-white/90 dark:bg-darkcard/90 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-sky-100 dark:border-slate-700 animate-bounce flex items-center space-x-2 z-30" style="animation-duration: 4s;">
+                        <i class="fa-solid fa-file-powerpoint text-orange-600 text-xl"></i>
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">PPT</span>
+                    </div>
+
+                    <div class="absolute bottom-1/4 -left-6 bg-white/90 dark:bg-darkcard/90 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-sky-100 dark:border-slate-700 animate-pulse flex items-center space-x-2 z-30" style="animation-duration: 3.5s;">
+                        <i class="fa-solid fa-palette text-purple-600 text-xl"></i>
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Canva</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 px-6 py-3 bg-white/90 dark:bg-darkcard/90 backdrop-blur-md rounded-2xl shadow-xl border border-sky-200 dark:border-slate-700 animate-bounce text-center z-30" style="animation-duration: 3s;">
+                    <span class="text-base md:text-lg font-extrabold tracking-wider uppercase text-slate-800 dark:text-white">
+                        CHANES <span class="text-primary">ADI UTAMA</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="py-24 transition-colors duration-300 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-2">Tentang Saya</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold">Profil & Latar Belakang</h3>
+            </div>
+            
+            <div class="bg-white/60 dark:bg-darkcard/60 backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-lg border border-white dark:border-slate-700 max-w-4xl mx-auto text-center hover-card">
+                <div class="w-24 h-24 mx-auto bg-white dark:bg-sky-900/40 text-primary rounded-full flex items-center justify-center text-4xl mb-6 shadow-sm border border-sky-50 dark:border-slate-700">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <p class="text-lg leading-relaxed text-slate-700 dark:text-slate-300 font-medium mb-6">
+                    Saya adalah siswa SMK jurusan <strong class="text-primary">Rekayasa Perangkat Lunak (RPL)</strong>. Saya sangat menikmati proses mengubah ide menjadi realitas digital. Dalam membangun aplikasi atau website, saya terbiasa menulis dan mengelola kode menggunakan editor andalan saya, <strong>VS Code</strong>.
+                </p>
+                <p class="text-lg leading-relaxed text-slate-700 dark:text-slate-300 font-medium">
+                    Di samping pengembangan perangkat lunak, saya juga memiliki kemampuan solid dalam administrasi perkantoran menggunakan <strong>Word, Excel, dan PowerPoint</strong>, serta desain visual melalui <strong>Canva</strong>. Saya tidak takut kotor tangan—saya bisa membongkar, merakit, dan <strong>memperbaiki PC (Troubleshooting)</strong> yang bermasalah.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-2">Keahlian</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold">Skill & Layanan Teknis</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-sm p-8 rounded-3xl border border-white dark:border-slate-700 hover-card group shadow-md">
+                    <div class="w-14 h-14 bg-cloud dark:bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors shadow-sm">
+                        <i class="fa-solid fa-code text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Programming & Web</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Penguasaan VS Code untuk mendesain web responsif menggunakan HTML, Tailwind CSS, dan logika Python.</p>
+                </div>
+                
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-sm p-8 rounded-3xl border border-white dark:border-slate-700 hover-card group shadow-md">
+                    <div class="w-14 h-14 bg-cloud dark:bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors shadow-sm">
+                        <i class="fa-solid fa-screwdriver-wrench text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">PC Troubleshooting</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Membongkar, mendiagnosis kerusakan, dan memperbaiki perangkat keras komputer agar kembali optimal.</p>
+                </div>
+
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-sm p-8 rounded-3xl border border-white dark:border-slate-700 hover-card group shadow-md">
+                    <div class="w-14 h-14 bg-cloud dark:bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors shadow-sm">
+                        <i class="fa-solid fa-file-excel text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Automasi Data Excel</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Mengotomatisasi dokumen administrasi dengan presisi menggunakan fungsi cerdas seperti VLOOKUP.</p>
+                </div>
+
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-sm p-8 rounded-3xl border border-white dark:border-slate-700 hover-card group shadow-md">
+                    <div class="w-14 h-14 bg-cloud dark:bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors shadow-sm">
+                        <i class="fa-solid fa-microchip text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Proyek Arduino</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Membangun perangkat terprogram menggunakan mikrokontroler, layar LCD I2C, keypad, dan buzzer.</p>
+                </div>
+
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-sm p-8 rounded-3xl border border-white dark:border-slate-700 hover-card group shadow-md">
+                    <div class="w-14 h-14 bg-cloud dark:bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors shadow-sm">
+                        <i class="fa-solid fa-file-word text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Office Document</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Penyusunan tugas dokumen MS Word serta perancangan slide presentasi formatif dengan PowerPoint.</p>
+                </div>
+
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-sm p-8 rounded-3xl border border-white dark:border-slate-700 hover-card group shadow-md">
+                    <div class="w-14 h-14 bg-cloud dark:bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors shadow-sm">
+                        <i class="fa-solid fa-palette text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Desain Canva</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Pembuatan logo kustom, desain tugas daring, poster visual, hingga wallpaper laptop beresolusi tinggi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS & FILES SECTION ==================== -->
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-2">Galeri Karya</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold">Proyek & Arsip File</h3>
+            </div>
+
+            <!-- Carousel / Slider Gambar Proyek -->
+            <div class="relative w-full max-w-5xl mx-auto mb-16 group">
+                <div class="overflow-hidden rounded-3xl shadow-xl border border-white dark:border-slate-700 bg-white/80 dark:bg-darkcard/80 backdrop-blur-md">
+                    <div id="slider" class="flex transition-transform duration-500 ease-out w-full">
+                        
+                        <!-- SLIDE 1 -->
+                        <div class="w-full flex-shrink-0 flex flex-col md:flex-row items-center">
+                            <div class="w-full md:w-1/2 h-64 md:h-96 bg-cloud dark:bg-slate-700 flex items-center justify-center">
+                                <i class="fa-solid fa-laptop-code text-9xl text-primary/40"></i>
+                            </div>
+                            <div class="w-full md:w-1/2 p-8 md:p-12">
+                                <span class="text-xs font-bold px-3 py-1 bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300 rounded-full border border-sky-200 inline-block mb-4">HTML & Tailwind</span>
+                                <h4 class="text-2xl font-bold mb-4">Portofolio Web Modern</h4>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Pengembangan struktur website bersih yang sangat responsif, dilengkapi animasi desain balloon float, slider kustom, dan fitur Dark Mode terintegrasi.</p>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE 2 -->
+                        <div class="w-full flex-shrink-0 flex flex-col md:flex-row items-center">
+                            <div class="w-full md:w-1/2 h-64 md:h-96 bg-purple-50 dark:bg-slate-700 flex items-center justify-center">
+                                <i class="fa-solid fa-music text-9xl text-purple-400/40"></i>
+                            </div>
+                            <div class="w-full md:w-1/2 p-8 md:p-12">
+                                <span class="text-xs font-bold px-3 py-1 bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 rounded-full border border-purple-200 inline-block mb-4">Arduino Hardware</span>
+                                <h4 class="text-2xl font-bold mb-4">Arduino Music Player</h4>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Sistem mikrokontroler yang memainkan melodi buzzer sembari menyinkronkan dan menampilkan lirik lagu secara bertahap pada layar LCD I2C.</p>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE 3 (ARSIP FILE) -->
+                        <div class="w-full flex-shrink-0 flex flex-col md:flex-row items-center">
+                            <div class="w-full md:w-1/2 h-64 md:h-96 bg-green-50 dark:bg-slate-700 flex items-center justify-center relative overflow-hidden">
+                                <i class="fa-solid fa-folder-open text-9xl text-green-400/40 absolute"></i>
+                                <i class="fa-solid fa-file-excel text-5xl text-green-600/60 z-10 animate-bounce"></i>
+                            </div>
+                            <div class="w-full md:w-1/2 p-8 md:p-12">
+                                <span class="text-xs font-bold px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 rounded-full border border-green-200 inline-block mb-4">Dokumen & Excel Automasi</span>
+                                <h4 class="text-2xl font-bold mb-4">Arsip File & Hasil Pekerjaan</h4>
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">Akses ke halaman terpisah yang berisi kumpulan arsip dokumen perkantoran, spreadsheet Slip Gaji otomatis, Script Arduino, dan file penting lainnya.</p>
+                                <a href="arsip.html" class="inline-flex px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-all shadow-md items-center">
+                                    <i class="fa-solid fa-folder-open mr-2"></i> Buka Halaman Arsip Terpisah
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <button id="prevBtn" class="absolute top-1/2 -left-4 md:-left-6 transform -translate-y-1/2 bg-white dark:bg-slate-800 text-primary w-12 h-12 rounded-full shadow-lg border border-sky-100 dark:border-slate-600 flex items-center justify-center hover:bg-primary hover:text-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="nextBtn" class="absolute top-1/2 -right-4 md:-right-6 transform -translate-y-1/2 bg-white dark:bg-slate-800 text-primary w-12 h-12 rounded-full shadow-lg border border-sky-100 dark:border-slate-600 flex items-center justify-center hover:bg-primary hover:text-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                
+                <div class="flex justify-center space-x-2 mt-6" id="slider-indicators">
+                    <div class="w-3 h-3 rounded-full bg-primary cursor-pointer indicator-dot" data-index="0"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 cursor-pointer indicator-dot" data-index="1"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 cursor-pointer indicator-dot" data-index="2"></div>
+                </div>
+            </div>
+
+            <!-- Tombol Pintasan ke Galeri Foto & Arsip -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 mb-16">
+                <a href="galeri.html" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary to-sky-600 hover:from-sky-600 hover:to-primary text-white font-bold rounded-full shadow-xl shadow-primary/30 transform hover:-translate-y-1 transition-all w-full sm:w-auto justify-center">
+                    <i class="fa-solid fa-images mr-3 text-xl"></i> Buka Halaman Galeri Foto
+                </a>
+                <a href="arsip.html" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-slate-700 to-slate-900 hover:from-slate-800 hover:to-black text-white font-bold rounded-full shadow-xl shadow-slate-900/30 transform hover:-translate-y-1 transition-all w-full sm:w-auto justify-center">
+                    <i class="fa-solid fa-file-contract mr-3 text-xl"></i> Buka File Hasil Pekerjaan
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== GOOGLE MAPS EMBED SECTION ==================== -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-2">Lokasi</h2>
+            <h3 class="text-3xl md:text-4xl font-extrabold mb-4">Peta Wilayah & Sekolah</h3>
+            <p class="text-slate-600 dark:text-slate-400 mb-12 font-medium max-w-xl mx-auto">
+                Berikut adalah titik lokasi utama SMK Krian 1 Sidoarjo dan wilayah kediaman saya di Krian, Sidoarjo.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white dark:border-slate-700">
+                    <h4 class="text-xl font-bold mb-4 flex items-center justify-center text-slate-800 dark:text-white">
+                        <i class="fa-solid fa-school text-primary mr-2"></i> SMK Krian 1 Sidoarjo
+                    </h4>
+                    <div class="map-container overflow-hidden rounded-2xl shadow-md border border-slate-200 dark:border-slate-700">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.1633513364956!2d112.5822099!3d-7.4204489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78084e164c2e91%3A0xda653a49b0cff45c!2sSMK%20Krian%201%20Sidoarjo!5e0!3m2!1sid!2sid!4v1234567890!5m2!1sid!2sid" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <div class="bg-white/70 dark:bg-darkcard/70 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white dark:border-slate-700">
+                    <h4 class="text-xl font-bold mb-4 flex items-center justify-center text-slate-800 dark:text-white">
+                        <i class="fa-solid fa-house text-primary mr-2"></i> Lokasi Kediaman (Gesikan, Krian)
+                    </h4>
+                    <div class="map-container overflow-hidden rounded-2xl shadow-md border border-slate-200 dark:border-slate-700">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.22851458925!2d112.5816103!3d-7.4093505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7809a50241bd27%3A0xa5a1955fd4df9ad4!2sJl.%20Jagalan%20I%2C%20Gesikan%2C%20Krian%2C%20Kec.%20Krian%2C%20Kabupaten%20Sidoarjo%2C%20Jawa%20Timur%2061262!5e0!3m2!1sid!2sid!4v1234567890!5m2!1sid!2sid" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT / SOSIAL ==================== -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-sm font-bold tracking-widest text-primary uppercase mb-2">Kontak</h2>
+            <h3 class="text-4xl md:text-5xl font-extrabold mb-6">Mari Terhubung!</h3>
+            <p class="text-lg text-slate-600 dark:text-slate-400 font-medium mb-12 max-w-2xl mx-auto">
+                Tertarik berkolaborasi, membahas perakitan mikrokontroler, atau butuh bantuan PC *troubleshooting*? Silakan hubungi saya langsung melalui platform di bawah ini.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://wa.me/628976818330" target="_blank" rel="noopener noreferrer" class="flex items-center px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full transition-all transform hover:-translate-y-1 shadow-lg shadow-green-500/30">
+                    <i class="fa-brands fa-whatsapp text-2xl mr-3"></i> WhatsApp
+                </a>
+                <a href="https://www.instagram.com/chan_adi_2?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="flex items-center px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold rounded-full transition-all transform hover:-translate-y-1 shadow-lg shadow-pink-500/30">
+                    <i class="fa-brands fa-instagram text-2xl mr-3"></i> Instagram
+                </a>
+                <a href="https://github.com/chanesadi8" target="_blank" rel="noopener noreferrer" class="flex items-center px-8 py-4 bg-slate-800 dark:bg-white hover:bg-slate-900 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold rounded-full transition-all transform hover:-translate-y-1 shadow-lg shadow-slate-800/30 dark:shadow-white/20">
+                    <i class="fa-brands fa-github text-2xl mr-3"></i> GitHub
+                </a>
+                <a href="https://www.google.com/maps/place/SMK+Krian+1+Sidoarjo/@-7.4204489,112.5822099,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78084e164c2e91:0xda653a49b0cff45c!8m2!3d-7.4204542!4d112.5847848!16s%2Fg%2F1hm4qh1vt?entry=ttu" target="_blank" rel="noopener noreferrer" class="flex items-center px-8 py-4 bg-slate-800 dark:bg-white hover:bg-slate-900 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold rounded-full transition-all transform hover:-translate-y-1 shadow-lg shadow-slate-800/30 dark:shadow-white/20">
+                    <i class="fa-solid fa-school text-2xl mr-3"></i> Maps Sekolah
+                </a>
+                <a href="https://www.google.com/maps/place/HHRJ%2B9JQ,+Gang+Jl.+Jagalan+I,+Gesikan,+Krian,+Kec.+Krian,+Kabupaten+Sidoarjo,+Jawa+Timur+61262/@-7.4093505,112.5816103,19.76z/data=!4m6!3m5!1s0x2e7809a50241bd27:0xa5a1955fd4df9ad4!8m2!3d-7.4089598!4d112.5816049!16s%2Fg%2F11c4q2_06x?entry=ttu" target="_blank" rel="noopener noreferrer" class="flex items-center px-8 py-4 bg-slate-800 dark:bg-white hover:bg-slate-900 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold rounded-full transition-all transform hover:-translate-y-1 shadow-lg shadow-slate-800/30 dark:shadow-white/20">
+                    <i class="fa-solid fa-house text-2xl mr-3"></i> Maps Rumah
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white/50 dark:bg-darkbg/50 backdrop-blur-md pt-12 pb-8 border-t border-sky-100 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-extrabold tracking-tight uppercase mb-4">CHANES <span class="text-primary text-lg">ADI UTAMA</span></h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">© 2026. RPL Student Portfolio. Dirancang dengan HTML, Tailwind CSS & JavaScript.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT JAVASCRIPT LENGKAP ==================== -->
+    <script>
+        // Logika Loading 0% - 100% Intro Kerajaan
+        window.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const introScreen = document.getElementById('royal-intro');
+
+            let currentProgress = 0;
+            const loadingSpeed = 20; // Kecepatan loading
+
+            const loadInterval = setInterval(() => {
+                currentProgress += Math.floor(Math.random() * 3) + 1;
+
+                if (currentProgress >= 100) {
+                    currentProgress = 100;
+                    clearInterval(loadInterval);
+
+                    progressText.innerText = "100%";
+                    progressBar.style.width = "100%";
+
+                    // Sembunyikan layar intro kerajaan dan tampilkan web utama
+                    setTimeout(() => {
+                        introScreen.classList.add('hidden-intro');
+                        document.body.classList.add('fade-in');
+                    }, 400);
+                }
+
+                progressBar.style.width = currentProgress + '%';
+                progressText.innerText = currentProgress + '%';
+            }, loadingSpeed);
+        });
+
+        // Transisi perpindahan halaman internal
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (link && link.href && link.href.startsWith(window.location.origin) && !link.getAttribute('target')) {
+                if (!link.getAttribute('href').startsWith('#') && link.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const targetUrl = link.href;
+                    document.body.classList.remove('fade-in');
+                    document.body.classList.add('fade-out');
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 400);
+                }
+            }
+        });
+
+        // Efek balon & jejak kursor full web
+        const cursor = document.getElementById('cursor-balloon');
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = `${mouseX}px`;
+            cursor.style.top = `${mouseY}px`;
+
+            if (Math.random() > 0.75) {
+                createFullWebTrail(e.pageX, e.pageY);
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.style.width = '25px';
+            cursor.style.height = '25px';
+            cursor.style.backgroundColor = 'rgba(14, 165, 233, 0.35)';
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.style.width = '35px';
+            cursor.style.height = '35px';
+            cursor.style.backgroundColor = 'rgba(14, 165, 233, 0.12)';
+        });
+
+        function createFullWebTrail(x, y) {
+            const shape = document.createElement('div');
+            shape.className = 'cursor-trail-item';
+            
+            const shapesArray = ['flower', 'love', 'triangle'];
+            const chosenType = shapesArray[Math.floor(Math.random() * shapesArray.length)];
+
+            let currentX = x + (Math.random() - 0.5) * 20;
+            let currentY = y;
+            
+            shape.style.left = `${currentX}px`;
+            shape.style.top = `${currentY}px`;
+
+            if (chosenType === 'flower') {
+                shape.innerHTML = '🌸';
+                shape.style.fontSize = `${Math.random() * 8 + 14}px`;
+            } else if (chosenType === 'love') {
+                shape.innerHTML = '❤️';
+                shape.style.fontSize = `${Math.random() * 8 + 12}px`;
+            } else if (chosenType === 'triangle') {
+                shape.innerHTML = '🔺';
+                shape.style.fontSize = `${Math.random() * 8 + 10}px`;
+            }
+
+            document.body.appendChild(shape);
+
+            let opacity = 1;
+            let scale = 0.6;
+            let drift = (Math.random() - 0.5) * 1.5;
+
+            const animationInterval = setInterval(() => {
+                opacity -= 0.02;
+                currentY -= 2;
+                currentX += drift;
+                scale += 0.015;
+
+                shape.style.top = `${currentY}px`;
+                shape.style.left = `${currentX}px`;
+                shape.style.opacity = opacity;
+                shape.style.transform = `scale(${scale})`;
+
+                if (opacity <= 0) {
+                    clearInterval(animationInterval);
+                    shape.remove();
+                }
+            }, 25);
+        }
+
+        // Script Dark Mode & Slider Proyek
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                if (themeIcon) themeIcon.className = "fa-solid fa-moon text-primary dark:text-slate-300";
+                if (themeIconMobile) themeIconMobile.className = "fa-solid fa-moon text-primary dark:text-slate-300";
+            } else {
+                document.documentElement.classList.add('dark');
+                if (themeIcon) themeIcon.className = "fa-solid fa-sun text-yellow-400";
+                if (themeIconMobile) themeIconMobile.className = "fa-solid fa-sun text-yellow-400";
+            }
+        }
+
+        if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+        if (themeToggleMobileBtn) themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+        // Slider Logic
+        const slider = document.getElementById('slider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicators = document.querySelectorAll('.indicator-dot');
+        let slideIndex = 0;
+        const totalSlides = 3;
+
+        function updateSlider() {
+            if (slider) {
+                slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+                indicators.forEach((dot, index) => {
+                    if (index === slideIndex) {
+                        dot.classList.remove('bg-slate-300', 'dark:bg-slate-600');
+                        dot.classList.add('bg-primary');
+                    } else {
+                        dot.classList.add('bg-slate-300', 'dark:bg-slate-600');
+                        dot.classList.remove('bg-primary');
+                    }
+                });
+            }
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                slideIndex = (slideIndex + 1) % totalSlides;
+                updateSlider();
+            });
+        }
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                slideIndex = (slideIndex - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            });
+        }
+        indicators.forEach((dot) => {
+            dot.addEventListener('click', (e) => {
+                slideIndex = parseInt(e.target.getAttribute('data-index')); 
+                updateSlider();
+            });
+        });
+    </script>
+</body>
+</html>

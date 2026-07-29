@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita & Galeri Foto - CHANES ADI UTAMA</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class', 
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        cloud: '#e0f2fe',
+                        darkbg: '#0f172a',
+                        darkcard: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .hover-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-white via-cloud to-sky-100 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 font-sans antialiased min-h-screen py-16 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Tombol Kembali ke Beranda -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center px-6 py-3 rounded-full bg-white dark:bg-darkcard shadow-md border border-sky-100 dark:border-slate-700 font-bold text-primary hover:bg-primary hover:text-white transition-all">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Portofolio Utama
+            </a>
+        </div>
+
+        <!-- Judul Halaman -->
+        <div class="text-center mb-16">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-white/80 dark:bg-sky-900/50 text-primary text-sm font-bold mb-4 tracking-wide shadow-sm border border-sky-100 dark:border-slate-700 backdrop-blur-sm">
+                📸 Dokumentasi & Praktik PC Troubleshooting
+            </span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Galeri Kegiatan Praktek Dan PKL</h1>
+            <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto font-medium">
+                Klik ikon perbesar (zoom) pada setiap kartu foto untuk melihat dokumentasi perakitan dan perbaikan perangkat keras secara detail.
+            </p>
+        </div>
+
+        <!-- GRID KARTU DOKUMENTASI FOTO -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Item 1: Foto Casing PC -->
+            <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md rounded-3xl overflow-hidden border border-white dark:border-slate-700 shadow-xl hover-card flex flex-col">
+                <div class="relative group h-64 overflow-hidden bg-slate-200 dark:bg-slate-700">
+                    <img src="asset/New folder/pkl1.jpeg" alt="Praktik Perakitan PC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <button onclick="openModal('asset/New folder/pkl1.jpeg', 'Praktik Pengecekan & Perakitan Casing PC')" class="absolute bottom-4 right-4 bg-primary text-white w-11 h-11 rounded-full shadow-lg flex items-center justify-center hover:bg-sky-600 transition-colors">
+                        <i class="fa-solid fa-expand text-lg"></i>
+                    </button>
+                    <span class="absolute top-4 right-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">17 Apr 2026</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <div class="flex items-center text-xs text-slate-500 dark:text-slate-400 space-x-4 mb-3">
+                            <span><i class="fa-solid fa-screwdriver-wrench mr-1 text-primary"></i> Hardware Lab</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i> 08:38</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white">Praktik Pengecekan & Perakitan Casing PC</h3>
+                    </div>
+                    <button onclick="openModal('asset/WhatsApp Image 2026-07-28 at 08.11.06 (1).jpeg', 'Praktik Pengecekan & Perakitan Casing PC')" class="mt-4 w-full py-3 bg-sky-50 dark:bg-slate-700 hover:bg-primary hover:text-white text-primary font-bold rounded-2xl transition-all text-center text-sm">
+                        Perbesar Foto <i class="fa-solid fa-magnifying-glass ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 2: Foto Motherboard & SSD -->
+            <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md rounded-3xl overflow-hidden border border-white dark:border-slate-700 shadow-xl hover-card flex flex-col">
+                <div class="relative group h-64 overflow-hidden bg-slate-200 dark:bg-slate-700">
+                    <img src="asset/New folder/pkl2.jpeg" alt="Motherboard dan SSD V-Gen Turbo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <button onclick="openModal('asset/New folder/pkl2.jpeg', 'Perakitan Motherboard & Pemasangan SSD V-Gen Turbo')" class="absolute bottom-4 right-4 bg-primary text-white w-11 h-11 rounded-full shadow-lg flex items-center justify-center hover:bg-sky-600 transition-colors">
+                        <i class="fa-solid fa-expand text-lg"></i>
+                    </button>
+                    <span class="absolute top-4 right-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">12 May 2026</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <div class="flex items-center text-xs text-slate-500 dark:text-slate-400 space-x-4 mb-3">
+                            <span><i class="fa-solid fa-microchip mr-1 text-primary"></i> Komponen PC</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i> 09:02</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white">Perakitan Motherboard & SSD V-Gen Turbo</h3>
+                    </div>
+                    <button onclick="openModal('asset/New folder/pkl2.jpeg', 'Perakitan Motherboard & Pemasangan SSD V-Gen Turbo')" class="mt-4 w-full py-3 bg-sky-50 dark:bg-slate-700 hover:bg-primary hover:text-white text-primary font-bold rounded-2xl transition-all text-center text-sm">
+                        Perbesar Foto <i class="fa-solid fa-magnifying-glass ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 3: Foto Power Supply -->
+            <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md rounded-3xl overflow-hidden border border-white dark:border-slate-700 shadow-xl hover-card flex flex-col">
+                <div class="relative group h-64 overflow-hidden bg-slate-200 dark:bg-slate-700">
+                    <img src="asset/New folder/pkl3.jpeg" alt="Troubleshooting Power Supply" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <button onclick="openModal('asset/New folder/pkl3.jpeg', 'Diagnosa & Perbaikan Power Supply (BalongBendo, Sidoarjo)')" class="absolute bottom-4 right-4 bg-primary text-white w-11 h-11 rounded-full shadow-lg flex items-center justify-center hover:bg-sky-600 transition-colors">
+                        <i class="fa-solid fa-expand text-lg"></i>
+                    </button>
+                    <span class="absolute top-4 right-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">11 May 2026</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <div class="flex items-center text-xs text-slate-500 dark:text-slate-400 space-x-4 mb-3">
+                            <span><i class="fa-solid fa-location-dot mr-1 text-primary"></i> BalongBendo</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i> 07:51</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white">Diagnosa & Perbaikan Power Supply PC</h3>
+                    </div>
+                    <button onclick="openModal('asset/WhatsApp Image 2026-07-28 at 08.11.07.jpeg', 'Diagnosa & Perbaikan Power Supply (BalongBendo, Sidoarjo)')" class="mt-4 w-full py-3 bg-sky-50 dark:bg-slate-700 hover:bg-primary hover:text-white text-primary font-bold rounded-2xl transition-all text-center text-sm">
+                        Perbesar Foto <i class="fa-solid fa-magnifying-glass ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== MODAL / POPUP ZOOM FOTO ==================== -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+        <!-- Tombol Tutup -->
+        <button onclick="closeModal()" class="absolute top-6 right-6 text-white text-2xl bg-white/10 hover:bg-white/20 w-12 h-12 rounded-full flex items-center justify-center transition-all focus:outline-none">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <!-- Gambar yang di-zoom -->
+            <img id="modalImage" src="" alt="Zoom Foto" class="max-h-[80vh] max-w-full rounded-2xl shadow-2xl object-contain border border-white/10 mb-4">
+            <!-- Keterangan Judul Foto -->
+            <p id="modalCaption" class="text-white text-lg md:text-xl font-bold text-center px-4 tracking-wide"></p>
+        </div>
+    </div>
+
+    <!-- Script Modal & Zoom Interaktif -->
+    <script>
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+
+        function openModal(imageSrc, captionText) {
+            modal.classList.remove('hidden');
+            modalImg.src = imageSrc;
+            modalCaption.textContent = captionText;
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modalImg.src = '';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        
+    </script>
+</body>
+</html>

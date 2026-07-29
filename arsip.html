@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File & Hasil Pekerjaan - CHANES ADI UTAMA</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class', 
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        cloud: '#e0f2fe',
+                        darkbg: '#0f172a',
+                        darkcard: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .hover-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(14, 165, 233, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-white via-cloud to-sky-100 text-slate-800 dark:bg-darkbg dark:text-slate-200 transition-colors duration-300 font-sans antialiased min-h-screen py-16 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Tombol Kembali ke Beranda -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center px-6 py-3 rounded-full bg-white dark:bg-darkcard shadow-md border border-sky-100 dark:border-slate-700 font-bold text-primary hover:bg-primary hover:text-white transition-all">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Portofolio Utama
+            </a>
+        </div>
+
+        <!-- Judul Halaman -->
+        <div class="text-center mb-10">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-white/80 dark:bg-sky-900/50 text-primary text-sm font-bold mb-4 tracking-wide shadow-sm border border-sky-100 dark:border-slate-700 backdrop-blur-sm">
+                📂 Arsip & Dokumen
+            </span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">File & Hasil Pekerjaan</h1>
+            <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto font-medium">
+                Kumpulan file dokumen perkantoran, panduan laporan PKL resmi, dan tugas-tugas terstruktur yang dapat di-download langsung.
+            </p>
+        </div>
+
+        <!-- ==================== KARTU FORMAT LAPORAN PKL ==================== -->
+        <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md p-8 rounded-3xl shadow-lg border border-white dark:border-slate-700 text-left mb-12 relative overflow-hidden group">
+            
+            <!-- Aksen background dekoratif -->
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-sky-200/40 dark:bg-sky-900/20 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/20 transition-all duration-500"></div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4 mb-8 relative z-10">
+                <h4 class="text-2xl font-bold text-slate-800 dark:text-white flex items-center">
+                    <i class="fa-solid fa-book-open text-primary mr-3"></i> Panduan Praktik Kerja Lapangan
+                </h4>
+                <span class="mt-3 md:mt-0 px-4 py-1.5 bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300 text-xs font-bold rounded-full w-max border border-sky-200 dark:border-sky-800">
+                    Format Resmi Laporan
+                </span>
+            </div>
+
+            <div class="space-y-10 text-slate-700 dark:text-slate-300 relative z-10">
+                
+                <!-- STRUKTUR LAPORAN -->
+                <div>
+                    <h5 class="text-lg font-bold text-primary mb-4 flex items-center">
+                        <span class="w-8 h-8 rounded-lg bg-sky-100 dark:bg-slate-700 flex items-center justify-center mr-3"><i class="fa-solid fa-list-ol"></i></span> 
+                        1. Struktur Format Penulisan
+                    </h5>
+                    
+                    <ul class="list-none space-y-3 pl-2 md:pl-11 text-sm md:text-base">
+                        <li class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                            <span class="font-bold text-slate-800 dark:text-white">COVER (HALAMAN JUDUL)</span>: Judul harus ada nama Perusahaan/Instansi tempat PKL.
+                        </li>
+                        <li class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                            <span class="font-bold text-slate-800 dark:text-white">LEMBAR PENGESAHAN DARI IDUKA</span>: Disyahkan oleh Pembimbing Perusahaan/Instansi (tanda tangan di kanan) dan Pimpinan Perusahaan/Instansi (tanda tangan di kiri dilengkapi stempel instansi).
+                        </li>
+                        <li class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                            <span class="font-bold text-slate-800 dark:text-white">LEMBAR PENGESAHAN DARI SEKOLAH</span>: Disyahkan oleh Guru Pembimbing (tanda tangan di kanan) dan Ketua Program Keahlian (tanda tangan di kiri tanpa stempel).
+                        </li>
+                        <li class="font-bold text-slate-800 dark:text-white pl-3 pt-2">KATA PENGANTAR</li>
+                        <li class="font-bold text-slate-800 dark:text-white pl-3">DAFTAR ISI</li>
+                        <li class="font-bold text-slate-800 dark:text-white pl-3">DAFTAR LAMPIRAN</li>
+                        
+                        <li class="mt-4 pl-3">
+                            <span class="font-bold text-slate-800 dark:text-white text-base">BAB I PENDAHULUAN</span>
+                            <ul class="list-disc pl-6 mt-2 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Latar Belakang</li>
+                                <li>Tujuan dan Manfaat</li>
+                                <li>Waktu dan Tempat</li>
+                            </ul>
+                        </li>
+                        <li class="mt-3 pl-3">
+                            <span class="font-bold text-slate-800 dark:text-white text-base">BAB II GAMBARAN UMUM PERUSAHAAN</span>
+                            <ul class="list-none pl-2 mt-2 space-y-1 text-slate-600 dark:text-slate-400 border-l-2 border-sky-200 dark:border-slate-600 ml-2">
+                                <li class="pl-3">2.1 Profil dan Sejarah Organisasi/Perusahaan/Instansi</li>
+                                <li class="pl-3">2.2 Visi, Misi, dan Komitmen Organisasi/Perusahaan/Instansi</li>
+                                <li class="pl-3">2.3 Struktur Organisasi/Perusahaan/Instansi</li>
+                            </ul>
+                        </li>
+                        <li class="mt-3 pl-3">
+                            <span class="font-bold text-slate-800 dark:text-white text-base">BAB III PELAKSANAAN PRAKTIK KERJA LAPANGAN</span>
+                            <ul class="list-none pl-2 mt-2 space-y-1 text-slate-600 dark:text-slate-400 border-l-2 border-sky-200 dark:border-slate-600 ml-2">
+                                <li class="pl-3">3.1 Kajian Teori</li>
+                                <li class="pl-3">3.2 Analisa Kegiatan</li>
+                                <li class="pl-3">3.3 Proses Kerja</li>
+                                <li class="pl-3">3.4 Kendala dan Solusi</li>
+                            </ul>
+                        </li>
+                        <li class="mt-3 pl-3">
+                            <span class="font-bold text-slate-800 dark:text-white text-base">BAB IV PENUTUP</span>
+                            <ul class="list-none pl-2 mt-2 space-y-1 text-slate-600 dark:text-slate-400 border-l-2 border-sky-200 dark:border-slate-600 ml-2">
+                                <li class="pl-3">4.1 Kesimpulan</li>
+                                <li class="pl-3">4.2 Saran</li>
+                            </ul>
+                        </li>
+                        <li class="mt-4 pl-3 font-bold text-slate-800 dark:text-white">8. DAFTAR PUSTAKA</li>
+                        <li class="pl-3 font-bold text-slate-800 dark:text-white">9. SUMBER WEBSITE (jika ada)</li>
+                        <li class="pl-3 font-bold text-slate-800 dark:text-white">10. LAMPIRAN</li>
+                    </ul>
+                </div>
+
+                <!-- PENGETIKAN & PENYAMPULAN -->
+                <div>
+                    <h5 class="text-lg font-bold text-primary mb-4 flex items-center">
+                        <span class="w-8 h-8 rounded-lg bg-sky-100 dark:bg-slate-700 flex items-center justify-center mr-3"><i class="fa-solid fa-print"></i></span> 
+                        2. Pengetikan dan Penyampulan
+                    </h5>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 pl-0 md:pl-11">
+                        
+                        <!-- Card Ketentuan Bahan & Halaman -->
+                        <div class="bg-sky-50 dark:bg-slate-800/70 p-5 rounded-2xl border border-sky-100 dark:border-slate-600 shadow-sm transition-transform hover:-translate-y-1">
+                            <h6 class="font-bold text-slate-800 dark:text-white mb-3 flex items-center">
+                                <i class="fa-solid fa-folder-closed text-sky-500 mr-2 text-lg"></i> Ketentuan Bahan
+                            </h6>
+                            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                                <li><span class="font-semibold text-slate-700 dark:text-slate-300">Kertas:</span> HVS 70 gram, ukuran A4 warna putih.</li>
+                                <li><span class="font-semibold text-slate-700 dark:text-slate-300">Pembatas Bab:</span> Kertas warna sesuai warna sampul luarnya (plastik mika).</li>
+                                <li><span class="font-semibold text-slate-700 dark:text-slate-300">Jumlah Halaman:</span> Bab III minimal 15 (lima belas) halaman, tidak termasuk bagian Pendahuluan dan Penutup.</li>
+                                <li><span class="font-semibold text-slate-700 dark:text-slate-300">Warna Sampul (Mika):</span>
+                                    <div class="grid grid-cols-2 gap-1 mt-2 text-xs">
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">Biru Muda (AKL)</span>
+                                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded">Coklat Muda (PM)</span>
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Hijau Daun (MPLB)</span>
+                                        <span class="bg-teal-100 text-teal-800 px-2 py-1 rounded">Hijau Tosca (TJKT)</span>
+                                        <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded">Abu-abu (BP)</span>
+                                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Kuning Muda (PG)</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card Aturan Pengetikan Komputer -->
+                        <div class="bg-sky-50 dark:bg-slate-800/70 p-5 rounded-2xl border border-sky-100 dark:border-slate-600 shadow-sm transition-transform hover:-translate-y-1">
+                            <h6 class="font-bold text-slate-800 dark:text-white mb-3 flex items-center">
+                                <i class="fa-solid fa-keyboard text-sky-500 mr-2 text-lg"></i> Format Pengetikan Komputer
+                            </h6>
+                            <ul class="list-none space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                                <li class="flex items-center">
+                                    <span class="w-8 text-center text-slate-400 mr-2"><i class="fa-solid fa-border-top-left"></i></span> 
+                                    <span>Pinggir <strong class="text-slate-700 dark:text-slate-300">atas : 4 cm</strong> dari tepi kertas</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="w-8 text-center text-slate-400 mr-2"><i class="fa-solid fa-border-left"></i></span> 
+                                    <span>Pinggir <strong class="text-slate-700 dark:text-slate-300">kiri : 4 cm</strong> dari tepi kertas</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="w-8 text-center text-slate-400 mr-2"><i class="fa-solid fa-border-right"></i></span> 
+                                    <span>Pinggir <strong class="text-slate-700 dark:text-slate-300">kanan : 3 cm</strong> dari tepi kertas</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="w-8 text-center text-slate-400 mr-2"><i class="fa-solid fa-border-bottom-right"></i></span> 
+                                    <span>Pinggir <strong class="text-slate-700 dark:text-slate-300">bawah : 3 cm</strong> dari tepi kertas</span>
+                                </li>
+                                <hr class="border-sky-200 dark:border-slate-600 my-2">
+                                <li class="flex items-center">
+                                    <span class="w-8 text-center text-slate-400 mr-2"><i class="fa-solid fa-font"></i></span> 
+                                    <span>Jenis Huruf: <strong class="text-slate-700 dark:text-slate-300">Times New Roman, ukuran 12</strong></span>
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="w-8 text-center text-slate-400 mr-2"><i class="fa-solid fa-align-justify"></i></span> 
+                                    <span>Jarak Spasi: <strong class="text-slate-700 dark:text-slate-300">2 (dua) spasi</strong></span>
+                                </li>
+                                <li class="flex items-center">
+                                    <span class="w-8 text-center text-slate-400 mr-2"><i class="fa-solid fa-file-lines"></i></span> 
+                                    <span>Pengetikan hanya pada <strong class="text-slate-700 dark:text-slate-300">satu muka kertas</strong> (tidak bolak-balik)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- ==================== DAFTAR FILE PEKERJAAN ==================== -->
+        <h4 class="text-xl font-bold text-slate-800 dark:text-white mb-6 border-b border-sky-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-download text-primary mr-2"></i> Daftar Dokumen & File (Siap Download)
+        </h4>
+
+        <div class="space-y-4">
+            
+            <!-- File 1: Excel Slip Gaji -->
+            <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white dark:border-slate-700 hover-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 rounded-2xl bg-green-100 dark:bg-green-900/40 text-green-600 flex items-center justify-center text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 rounded-full">MS Excel</span>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mt-1">tugas_slip_gaji_otomatis.xlsx</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Spreadsheet otomatisasi perhitungan gaji menggunakan fungsi VLOOKUP.</p>
+                    </div>
+                </div>
+                <a href="asset/file/tugas_slip_gaji_otomatis.xlsx" download class="px-5 py-2.5 bg-primary hover:bg-sky-600 text-white font-bold rounded-xl transition-all shadow-sm flex items-center text-sm w-full sm:w-auto justify-center">
+                    <i class="fa-solid fa-download mr-2"></i> Download File
+                </a>
+            </div>
+
+            <!-- File 2: Word / Format Penulisan PKL (DOWNLOAD OTOMATIS GENERATE VIA JS) -->
+            <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white dark:border-slate-700 hover-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 flex items-center justify-center text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-file-word"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 rounded-full">MS Word</span>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mt-1">format_penulisan_laporan_pkl.txt</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Standar struktur bab, ketentuan margin, dan pengetikan (Otomatis dibuat oleh website).</p>
+                    </div>
+                </div>
+                <!-- Tombol ini memanggil JavaScript onclick untuk langsung generate file tanpa harus cari folder -->
+                <button onclick="downloadFilePKL()" class="px-5 py-2.5 bg-primary hover:bg-sky-600 text-white font-bold rounded-xl transition-all shadow-sm flex items-center text-sm w-full sm:w-auto justify-center">
+                    <i class="fa-solid fa-download mr-2"></i> Download File
+                </button>
+            </div>
+
+            <!-- File 3: Script Arduino / Teks -->
+            <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white dark:border-slate-700 hover-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-100 dark:bg-teal-900/40 text-teal-600 flex items-center justify-center text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300 rounded-full">Arduino / .ino</span>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mt-1">music_player_rindu_denai.ino</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Script kode mikrokontroler untuk melodi buzzer dan layar LCD I2C.</p>
+                    </div>
+                </div>
+                <a href="asset/file/music_player_rindu_denai.ino" download class="px-5 py-2.5 bg-primary hover:bg-sky-600 text-white font-bold rounded-xl transition-all shadow-sm flex items-center text-sm w-full sm:w-auto justify-center">
+                    <i class="fa-solid fa-download mr-2"></i> Download File
+                </a>
+            </div>
+
+            <!-- File 4: Dokumen HTML Web -->
+            <div class="bg-white/80 dark:bg-darkcard/80 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white dark:border-slate-700 hover-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-100 dark:bg-orange-900/40 text-orange-600 flex items-center justify-center text-2xl flex-shrink-0">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300 rounded-full">HTML / CSS</span>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mt-1">source_code_portofolio.zip</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Arsip lengkap source code website portofolio profesional Tailwind CSS.</p>
+                    </div>
+                </div>
+                <a href="asset/file/source_code_portofolio.zip" download class="px-5 py-2.5 bg-primary hover:bg-sky-600 text-white font-bold rounded-xl transition-all shadow-sm flex items-center text-sm w-full sm:w-auto justify-center">
+                    <i class="fa-solid fa-download mr-2"></i> Download File
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT KHUSUS DOWNLOAD FILE PKL -->
+    <script>
+        function downloadFilePKL() {
+            // Teks laporan disuntikkan ke sini
+            const isiFile = `FORMAT PENULISAN LAPORAN PRAKTIK KERJA LAPANGAN
+COVER ( HALAMAN JUDUL ).
+Judul harus ada nama Perusahaan/Instansi tempat PKL.
+LEMBAR PENGESAHAN DARI IDUKA (Disyahkan oleh Pembimbing Perusahaan/Instansi yang tanda tangannya di sebelah kanan dan Pimpinan Perusahaan/Instansi yang tanda tangannya di sebelah kiri). 
+Tanda tangan Pimpinan Perusahaan dilengkapi stempel instansi.
+LEMBAR PENGESAHAN DARI SEKOLAH (Disyahkan oleh Guru Pembimbing tanda tangan di sebelah kanan dan Ketua Program Keahlian tanda tangan di sebelah kiri tanpa stempel)
+KATA PENGANTAR
+DAFTAR ISI
+DAFTAR LAMPIRAN
+
+BAB I   PENDAHULUAN
+LATAR BELAKANG
+TUJUAN DAN MANFAAT 
+WAKTU DAN TEMPAT
+
+BAB II 	GAMBARAN UMUM PERUSAHAAN
+2.1	PROFIL DAN SEJARAH ORGANISASI/PERUSAHAAN/INSTANSI
+2.2	VISI, MISI, DAN KOMITMEN ORGANISASI/PERUSAHAAN/INSTANSI
+2.3	STRUKTUR ORGANISASI/PERUSAHAAN/INSTANSI
+		
+BAB III	PELAKSANAAN PRAKTIK KERJA LAPANGAN
+3.1	KAJIAN TEORI
+3.2	ANALISA KEGIATAN
+3.3	PROSES KERJA
+3.4	KENDALA DAN SOLUSI
+
+BAB IV	PENUTUP
+4.1	KESIMPULAN
+4.2	SARAN
+8.	DAFTAR PUSTAKA
+9.	SUMBER WEBSITE (jika ada)
+10.	LAMPIRAN
+
+PENGETIKAN DAN PENYAMPULAN LAPORAN PRAKTIK KERJA LAPANGAN
+BAHAN YANG DIGUNAKAN
+Kertas yang digunakan untuk pengetikan Laporan Praktik Kerja Lapangan adalah kertas HVS 70 gram, ukuran A 4 warna putih.
+Tiap bab diberi pembatas menggunakan kertas warna sesuai dengan warna sampul luarnya (plastik mika).
+Sampul luar menggunakan plastik mika warna dengan warna : Biru Muda (AKL), Coklat Muda (PM), Hijau Daun (MPLB), Hijau Tosca (TJKT), Abu-abu (BP), Kuning Muda (PG). 
+
+JUMLAH HALAMAN LAPORAN PRAKTIK KERJA LAPANGAN
+Jumlah halaman untuk Bab III Pelaksanaan Praktik Kerja Lapangan minimal 15 (lima belas) halaman, tidak termasuk bagian Pendahuluan dan bagian Penutup.
+
+PENGETIKAN
+Pengetikan naskah Laporan Praktik Kerja Lapangan diketik dengan menggunakan komputer dengan ketentuan sebagai berikut :
+Pinggir atas     :  4 cm dari tepi kertas
+Pinggir kiri       :  4 cm dari tepi kertas
+Pinggir kanan  :  3 cm dari tepi kertas
+Pinggir bawah :  3 cm dari tepi kertas
+Pengetikan hanya dilakukan pada satu muka kertas, tidak bolak balik.
+Jenis huruf yang digunakan adalah Times New Roman, ukuran 12.
+Jarak antara baris yang satu dengan baris berikutnya adalah 2 (dua) spasi.`;
+
+            // Proses pembuatan file dari web (Blob URL)
+            const blob = new Blob([isiFile], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "format_penulisan_laporan_pkl.txt";
+            
+            // Klik link secara tak terlihat
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            // Hapus URL dari memori setelah sukses
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
